@@ -1,3 +1,7 @@
+# Static files first: make sure the SPA fallback never shadows these,
+# even on an edge node that still has an old cached homepage response.
+/sitemap.xml /sitemap.xml 200
+/robots.txt /robots.txt 200
 # SPA fallback: serve index.html for tab routes (/curriculum, /proposal,
 # /benefits, /milestones, /practice). Static files that exist in dist
 # (sitemap.xml, robots.txt, assets) are served as files first.
