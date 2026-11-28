@@ -69,11 +69,47 @@ const tabLoaders: Record<TabType, () => Promise<unknown>> = {
 
 const loadPrintModal = () => import('./components/PrintableProposalModal');
 
+// Real URLs for each tab, so every tab is a separate page Google can
+// index (previously all tabs shared https://profile.thaisar.org/ with no
+// URL change). Overview is the homepage at '/'.
+const tabPaths: Record<TabType, string> = {
+  overview: '/',
+  curriculum: '/curriculum',
+  benefits: '/benefits',
+  milestones: '/milestones',
+  proposal: '/proposal',
+  practice: '/practice',
+};
+
+const tabFromPath = (pathname: string): TabType => {
+  const entry = (Object.entries(tabPaths) as [TabType, string][]).find(
+    ([, path]) => path === pathname.replace(/\/$/, '') || (pathname === '/' && path === '/')
+  );
+  return entry ? entry[0] : 'overview';
+};
+
 export default function App() {
   const [currentLang, setCurrentLang] = useState<Language>('my');
-  const [activeTab, setActiveTab] = useState<TabType>('overview');
+  const [activeTab, setActiveTab] = useState<TabType>(() =>
+    typeof window !== 'undefined' ? tabFromPath(window.location.pathname) : 'overview'
+  );
   const [isPrintModalOpen, setIsPrintModalOpen] = useState<boolean>(false);
   const [customProposalData, setCustomProposalData] = useState<ProposalCalculation | null>(null);
+
+  // Keep the URL in sync with the active tab, and support back/forward.
+  const handleSelectTab = React.useCallback((tab: TabType) => {
+    setActiveTab(tab);
+    const path = tabPaths[tab];
+    if (typeof window !== 'undefined' && window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setActiveTab(tabFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Ref to track preloaded components to prevent duplicate prefetch calls
   const prefetchedTabs = React.useRef<Set<string>>(new Set());
@@ -202,6 +238,16 @@ export default function App() {
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', description);
 
+    // Canonical must match the tab's real URL, not always the homepage.
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', `https://profile.thaisar.org${tabPaths[activeTab]}`);
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute('content', `https://profile.thaisar.org${tabPaths[activeTab]}`);
+    }
+
     document.documentElement.lang = currentLang;
   }, [activeTab, currentLang]);
 
@@ -221,7 +267,7 @@ export default function App() {
         currentLang={currentLang}
         onSetLanguage={setCurrentLang}
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         onOpenPrintModal={handleOpenGeneralPrintModal}
         onPreloadTab={preloadTab}
       />
@@ -231,7 +277,7 @@ export default function App() {
         {/* Brand Hero Banner */}
         <HeroBanner
           currentLang={currentLang}
-          onSelectTab={setActiveTab}
+          onSelectTab={handleSelectTab}
         />
 
         {/* Tab Content Panels wrapped in ErrorBoundary and Suspense */}
@@ -253,7 +299,7 @@ export default function App() {
                 {activeTab === 'curriculum' && (
                   <CurriculumTab
                     currentLang={currentLang}
-                    onSelectTab={setActiveTab}
+                    onSelectTab={handleSelectTab}
                   />
                 )}
 
@@ -284,7 +330,7 @@ export default function App() {
       {/* Footer */}
       <Footer
         currentLang={currentLang}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
       />
 
       {/* Printable Proposal Modal with lazy loading & boundary */}

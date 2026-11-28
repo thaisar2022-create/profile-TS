@@ -118,7 +118,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ currentLang }) => {
                   </span>
                   <div className="space-y-2 text-xs font-medium">
                     <a 
-                      href="https://facebook.com" 
+                      href="https://www.facebook.com/thaisar2022" 
                       target="_blank" 
                       rel="noreferrer"
                       className="flex items-center justify-between p-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 transition-colors"
@@ -127,7 +127,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ currentLang }) => {
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                     <a 
-                      href="https://tiktok.com" 
+                      href="https://www.tiktok.com/@thaisar_tiktok" 
                       target="_blank" 
                       rel="noreferrer"
                       className="flex items-center justify-between p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 transition-colors"
@@ -136,7 +136,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ currentLang }) => {
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                     <a 
-                      href="https://youtube.com" 
+                      href="https://www.youtube.com/@thaisar-547" 
                       target="_blank" 
                       rel="noreferrer"
                       className="flex items-center justify-between p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 transition-colors"

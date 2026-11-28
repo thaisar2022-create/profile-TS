@@ -1,0 +1,5 @@
+# SPA fallback: serve index.html for tab routes (/curriculum, /proposal,
+# /benefits, /milestones, /practice). Static files that exist in dist
+# (sitemap.xml, robots.txt, assets) are served as files first.
+# Cloudflare Pages and Netlify both honour this file.
+/* /index.html 200

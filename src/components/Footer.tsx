@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onSelectTab }) => {
 
             <div className="flex items-center space-x-3 pt-2">
               <a 
-                href="https://facebook.com" 
+                href="https://www.facebook.com/thaisar2022" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Visit Thaisar Facebook Page (opens in a new tab)"
@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onSelectTab }) => {
                 <Facebook className="w-4 h-4" aria-hidden="true" />
               </a>
               <a 
-                href="https://tiktok.com" 
+                href="https://www.tiktok.com/@thaisar_tiktok" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Visit Thaisar TikTok Channel (opens in a new tab)"
@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onSelectTab }) => {
                 <Video className="w-4 h-4" aria-hidden="true" />
               </a>
               <a 
-                href="https://youtube.com" 
+                href="https://www.youtube.com/@thaisar-547" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Visit Thaisar YouTube Channel (opens in a new tab)"
