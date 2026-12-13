@@ -124,6 +124,17 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onSelectTab }) => {
                 <Building2 className="w-4 h-4 text-amber-400" />
                 <span>Hledan Bus Stop, Yangon</span>
               </div>
+              <span className="text-xs font-black text-amber-400 uppercase tracking-wider block pt-2">
+                Mandalay Campus
+              </span>
+              <div className="flex items-start space-x-2">
+                <MapPin className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                <span>
+                  {currentLang === 'my'
+                    ? 'K(8)၊ လမ်း (၃၀(A))၊ ၆၅ & ၆၆ ကြား၊ မင်းကွန်းဘိုးဘွားရိပ်သာအိမ်ရာ၊ ချမ်းအေးသာဇံမြို့နယ်၊ မန္တလေးမြို့။'
+                    : 'K(8), 30(A) Street, between 65th & 66th, Mingun Bo Bwa Yeik Thar Housing, Chan Aye Thar Zan Township, Mandalay.'}
+                </span>
+              </div>
               <div className="flex items-center space-x-2 pt-1 text-purple-200">
                 <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
                 <span className="font-semibold text-xs text-purple-100">Hotline: 09-972086088 / 09-971806681</span>

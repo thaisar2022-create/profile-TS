@@ -24,7 +24,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ currentLang }) => {
   const [copiedAddress, setCopiedAddress] = useState(false);
 
   const handleCopyAddress = () => {
-    const address = "အမှတ် (၅၃/3B)၊ အင်းစိန်လမ်းမကြီး၊ လှည်းတန်း၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်မြို့။ (လှည်းတန်းမှတ်တိုင်၊ ကိန္ဒရီ Phone Accessories ဆိုင်နှစ်ခုကြား၊ ဒုတိယထပ်)";
+    const address = "ရန်ကုန်: အမှတ် (၅၃/3B)၊ အင်းစိန်လမ်းမကြီး၊ လှည်းတန်း၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်မြို့။ (လှည်းတန်းမှတ်တိုင်၊ ကိန္ဒရီ Phone Accessories ဆိုင်နှစ်ခုကြား၊ ဒုတိယထပ်) | မန္တလေး: K(8)၊ လမ်း (၃၀(A))၊ ၆၅ & ၆၆ ကြား၊ မင်းကွန်းဘိုးဘွားရိပ်သာအိမ်ရာ၊ ချမ်းအေးသာဇံမြို့နယ်၊ မန္တလေးမြို့။";
     navigator.clipboard.writeText(address);
     setCopiedAddress(true);
     setTimeout(() => setCopiedAddress(false), 2500);
