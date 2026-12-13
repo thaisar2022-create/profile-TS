@@ -202,7 +202,7 @@ export const CurriculumTab: React.FC<CurriculumTabProps> = ({ currentLang, onSel
                     </div>
                   )}
 
-                  <div className="pt-2">
+                  <div className="pt-2 space-y-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -214,6 +214,15 @@ export const CurriculumTab: React.FC<CurriculumTabProps> = ({ currentLang, onSel
                       <span>{currentLang === 'my' ? 'သင်တန်းကြေး တွက်ချက်ကြည့်ရန်' : 'Calculate Class Fees & Quote'}</span>
                       <ChevronRight className="w-4 h-4 text-amber-400" aria-hidden="true" />
                     </button>
+                    <a
+                      href="https://registration.thaisar.org/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-amber-400 hover:bg-amber-300 text-purple-950 font-black py-2.5 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-700"
+                    >
+                      <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                      <span>{currentLang === 'my' ? 'သင်တန်းချိန်အသေးစိတ်' : 'Class Schedule Details'}</span>
+                    </a>
                   </div>
                 </div>
               </motion.div>
