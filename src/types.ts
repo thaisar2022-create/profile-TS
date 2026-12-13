@@ -1,13 +1,6 @@
 export type Language = 'my' | 'en';
 
-export type TabType = 'overview' | 'curriculum' | 'benefits' | 'milestones' | 'proposal' | 'practice';
-
-export interface CourseFeeTier {
-  students: number;
-  normalFeePerStudent: number;
-  discountFeePerStudent: number;
-  collaboratorFeePerStudent: number;
-}
+export type TabType = 'overview' | 'curriculum' | 'benefits' | 'milestones' | 'practice';
 
 export interface CourseProgram {
   id: string;
@@ -22,7 +15,6 @@ export interface CourseProgram {
   badgeColor: string;
   normalFeePerStudent?: number;
   startingDiscountFee?: number;
-  pricingTiers?: CourseFeeTier[];
   featuresMy: string[];
   featuresEn: string[];
   whoShouldAttendMy?: {
@@ -45,19 +37,6 @@ export interface CourseProgram {
     english: string;
     audioText: string;
   }[];
-}
-
-export interface ProposalCalculation {
-  qty: number;
-  courseId: 'tmm' | 'tls';
-  mode: 'zoom' | 'campus';
-  standardFee: number;
-  specialFee: number;
-  savings: number;
-  perStudentNormal?: number;
-  perStudentDiscount?: number;
-  collaboratorFeePerStudent?: number;
-  totalCollaboratorFee?: number;
 }
 
 export interface MilestoneItem {

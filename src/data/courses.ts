@@ -1,68 +1,4 @@
-import { CourseProgram, MilestoneItem, Flashcard, QuizQuestion, CourseFeeTier, ProposalCalculation } from '../types';
-
-export const tmmPricingTiers: CourseFeeTier[] = [
-  { students: 1, normalFeePerStudent: 300000, discountFeePerStudent: 250000, collaboratorFeePerStudent: 10000 },
-  { students: 10, normalFeePerStudent: 300000, discountFeePerStudent: 220000, collaboratorFeePerStudent: 20000 },
-  { students: 20, normalFeePerStudent: 300000, discountFeePerStudent: 200000, collaboratorFeePerStudent: 20000 },
-  { students: 30, normalFeePerStudent: 300000, discountFeePerStudent: 180000, collaboratorFeePerStudent: 25000 },
-  { students: 50, normalFeePerStudent: 300000, discountFeePerStudent: 150000, collaboratorFeePerStudent: 30000 },
-];
-
-export const tlsPricingTiers: CourseFeeTier[] = [
-  { students: 1, normalFeePerStudent: 400000, discountFeePerStudent: 350000, collaboratorFeePerStudent: 20000 },
-  { students: 10, normalFeePerStudent: 400000, discountFeePerStudent: 330000, collaboratorFeePerStudent: 25000 },
-  { students: 20, normalFeePerStudent: 400000, discountFeePerStudent: 320000, collaboratorFeePerStudent: 25000 },
-  { students: 30, normalFeePerStudent: 400000, discountFeePerStudent: 310000, collaboratorFeePerStudent: 30000 },
-  { students: 50, normalFeePerStudent: 400000, discountFeePerStudent: 300000, collaboratorFeePerStudent: 40000 },
-];
-
-export function getFeeTierForQty(tiers: CourseFeeTier[], qty: number): CourseFeeTier {
-  if (qty >= 50) return tiers[4];
-  if (qty >= 30) return tiers[3];
-  if (qty >= 20) return tiers[2];
-  if (qty >= 10) return tiers[1];
-  return tiers[0];
-}
-
-export function calculateCourseFees(
-  courseId: 'tmm' | 'tls',
-  qty: number,
-  mode: 'zoom' | 'campus' = 'zoom'
-): ProposalCalculation {
-  let normalPerStudent = 0;
-  let discountPerStudent = 0;
-  let collabPerStudent = 0;
-
-  if (courseId === 'tmm') {
-    const tier = getFeeTierForQty(tmmPricingTiers, qty);
-    normalPerStudent = tier.normalFeePerStudent;
-    discountPerStudent = tier.discountFeePerStudent;
-    collabPerStudent = tier.collaboratorFeePerStudent;
-  } else if (courseId === 'tls') {
-    const tier = getFeeTierForQty(tlsPricingTiers, qty);
-    normalPerStudent = tier.normalFeePerStudent;
-    discountPerStudent = tier.discountFeePerStudent;
-    collabPerStudent = tier.collaboratorFeePerStudent;
-  }
-
-  const standardFee = qty * normalPerStudent;
-  const specialFee = qty * discountPerStudent;
-  const savings = standardFee - specialFee;
-  const totalCollaboratorFee = qty * collabPerStudent;
-
-  return {
-    qty,
-    courseId,
-    mode,
-    standardFee,
-    specialFee,
-    savings,
-    perStudentNormal: normalPerStudent,
-    perStudentDiscount: discountPerStudent,
-    collaboratorFeePerStudent: collabPerStudent,
-    totalCollaboratorFee,
-  };
-}
+import { CourseProgram, MilestoneItem, Flashcard, QuizQuestion } from '../types';
 
 export const coursePrograms: CourseProgram[] = [
   {
@@ -78,7 +14,6 @@ export const coursePrograms: CourseProgram[] = [
     badgeColor: 'bg-amber-400 text-purple-950 font-black',
     normalFeePerStudent: 300000,
     startingDiscountFee: 250000,
-    pricingTiers: tmmPricingTiers,
     featuresMy: [
       'နေ့စဉ်သုံးစကားပြော နှင့် အခြေခံ နှုတ်ဆက်စကားများ',
       'ကိန်းဂဏန်းများနှင့် ဘဏ်ကိစ္စ၊ စျေးဝယ်ခြင်း၊ အချိန်၊ ရက်စွဲ၊ အစားအသောက်၊ ကျန်းမာရေး၊ လမ်းညွှန်း၊ လမ်းမေးခြင်း',
@@ -185,7 +120,6 @@ export const coursePrograms: CourseProgram[] = [
     badgeColor: 'bg-purple-800 text-white font-black',
     normalFeePerStudent: 400000,
     startingDiscountFee: 350000,
-    pricingTiers: tlsPricingTiers,
     featuresMy: [
       'ထိုင်းဗျည်း (၄၄) လုံး၊ သရ နှင့် အသံနိမ့်မြင့် စနစ်များ',
       'စာကြောင်းတည်ဆောက်ပုံ၊ သဒ္ဒါစည်းမျဉ်းများ စနစ်တကျ သင်ကြားခြင်း',

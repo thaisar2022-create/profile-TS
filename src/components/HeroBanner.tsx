@@ -2,14 +2,14 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Language, TabType } from '../types';
 import { translations } from '../data/translations';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 interface HeroBannerProps {
   currentLang: Language;
   onSelectTab: (tab: TabType) => void;
 }
 
-export const HeroBanner: React.FC<HeroBannerProps> = ({ currentLang, onSelectTab }) => {
+export const HeroBanner: React.FC<HeroBannerProps> = ({ currentLang }) => {
   return (
     <div className="relative bg-gradient-to-r from-[#2e0750] via-[#3b0764] to-[#581c87] text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-2xl border border-purple-700/50 overflow-hidden">
       {/* Background Watermark & Glow */}
@@ -40,24 +40,6 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ currentLang, onSelectTab
             {currentLang === 'my' ? translations.hero.sloganMy : translations.hero.sloganEn}
           </motion.div>
 
-          {/* CTA Buttons */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onSelectTab('proposal')}
-              className="bg-amber-400 hover:bg-amber-300 text-purple-950 font-extrabold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center space-x-2 shadow-lg hover:shadow-amber-400/20 transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <span>{currentLang === 'my' ? 'အဆိုပြုလွှာ & သင်တန်းကြေး တွက်ရန်' : 'Calculate Agency Fee Quote'}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectTab('curriculum')}
-              className="bg-purple-900/80 hover:bg-purple-800 text-amber-300 font-bold px-4 py-3 rounded-xl text-xs sm:text-sm border border-purple-700/80 flex items-center space-x-2 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              <span>{currentLang === 'my' ? 'သင်တန်းအစီအစဉ်များ ကြည့်ရှုရန်' : 'View Training Programs'}</span>
-            </button>
-          </div>
         </div>
 
         {/* Hero Display Logo Seal */}

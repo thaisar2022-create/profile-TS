@@ -2,7 +2,10 @@
 # even on an edge node that still has an old cached homepage response.
 /sitemap.xml /sitemap.xml 200
 /robots.txt /robots.txt 200
-# SPA fallback: serve index.html for tab routes (/curriculum, /proposal,
+# The old Agency proposal/fee-calculator page was removed (Dec 2026);
+# send its URL to the curriculum page.
+/proposal /curriculum 301
+# SPA fallback: serve index.html for tab routes (/curriculum,
 # /benefits, /milestones, /practice). Static files that exist in dist
 # (sitemap.xml, robots.txt, assets) are served as files first.
 # Cloudflare Pages and Netlify both honour this file.

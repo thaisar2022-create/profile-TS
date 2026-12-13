@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { Language, TabType, ProposalCalculation } from './types';
+import { Language, TabType } from './types';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
 import { Footer } from './components/Footer';
@@ -53,9 +53,7 @@ const OverviewTab = lazyWithRetry(() => import('./components/OverviewTab').then(
 const CurriculumTab = lazyWithRetry(() => import('./components/CurriculumTab').then(m => ({ default: m.CurriculumTab })));
 const BenefitsTab = lazyWithRetry(() => import('./components/BenefitsTab').then(m => ({ default: m.BenefitsTab })));
 const MilestonesTab = lazyWithRetry(() => import('./components/MilestonesTab').then(m => ({ default: m.MilestonesTab })));
-const ProposalTab = lazyWithRetry(() => import('./components/ProposalTab').then(m => ({ default: m.ProposalTab })));
 const InteractivePracticeTab = lazyWithRetry(() => import('./components/InteractivePracticeTab').then(m => ({ default: m.InteractivePracticeTab })));
-const PrintableProposalModal = lazyWithRetry(() => import('./components/PrintableProposalModal').then(m => ({ default: m.PrintableProposalModal })));
 
 // Loader functions for preloading lazy chunks
 const tabLoaders: Record<TabType, () => Promise<unknown>> = {
@@ -63,11 +61,9 @@ const tabLoaders: Record<TabType, () => Promise<unknown>> = {
   curriculum: () => import('./components/CurriculumTab'),
   benefits: () => import('./components/BenefitsTab'),
   milestones: () => import('./components/MilestonesTab'),
-  proposal: () => import('./components/ProposalTab'),
   practice: () => import('./components/InteractivePracticeTab'),
 };
 
-const loadPrintModal = () => import('./components/PrintableProposalModal');
 
 // Real URLs for each tab, so every tab is a separate page Google can
 // index (previously all tabs shared https://profile.thaisar.org/ with no
@@ -77,7 +73,6 @@ const tabPaths: Record<TabType, string> = {
   curriculum: '/curriculum',
   benefits: '/benefits',
   milestones: '/milestones',
-  proposal: '/proposal',
   practice: '/practice',
 };
 
@@ -93,8 +88,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>(() =>
     typeof window !== 'undefined' ? tabFromPath(window.location.pathname) : 'overview'
   );
-  const [isPrintModalOpen, setIsPrintModalOpen] = useState<boolean>(false);
-  const [customProposalData, setCustomProposalData] = useState<ProposalCalculation | null>(null);
 
   // Keep the URL in sync with the active tab, and support back/forward.
   const handleSelectTab = React.useCallback((tab: TabType) => {
@@ -114,12 +107,10 @@ export default function App() {
   // Ref to track preloaded components to prevent duplicate prefetch calls
   const prefetchedTabs = React.useRef<Set<string>>(new Set());
 
-  const preloadTab = React.useCallback((tab: TabType | 'modal') => {
+  const preloadTab = React.useCallback((tab: TabType) => {
     if (prefetchedTabs.current.has(tab)) return;
     prefetchedTabs.current.add(tab);
-    if (tab === 'modal') {
-      loadPrintModal();
-    } else if (tabLoaders[tab]) {
+    if (tabLoaders[tab]) {
       tabLoaders[tab]();
     }
   }, []);
@@ -132,14 +123,12 @@ export default function App() {
     let timerId: number | ReturnType<typeof setTimeout>;
 
     const runIdlePrefetch = () => {
-      const tabsToPreload: (TabType | 'modal')[] = [
+      const tabsToPreload: TabType[] = [
         'overview',
         'curriculum',
         'benefits',
         'milestones',
-        'proposal',
-        'practice',
-        'modal'
+        'practice'
       ];
 
       tabsToPreload.forEach((tab) => {
@@ -183,10 +172,6 @@ export default function App() {
         my: 'သင်တန်း တိုးတက်မှု အဆင့် ၅ ဆင့် | Thaisar Thai Language School',
         en: '5-Stage Learning Milestones | Thaisar Thai Language School'
       },
-      proposal: {
-        my: 'အဆိုပြုလွှာနှင့် သင်တန်းကြေး တွက်ချက်ရန် | Thaisar Thai Language School',
-        en: 'B2B Proposal & Fee Calculator | Thaisar Thai Language School'
-      },
       practice: {
         my: 'လက်တွေ့ လေ့ကျင့်ရန် Flashcards & Quiz | Thaisar Thai Language School',
         en: 'Interactive Practice & Quiz | Thaisar Thai Language School'
@@ -209,10 +194,6 @@ export default function App() {
       milestones: {
         my: 'အခြေခံ အသံထွက် မှစ၍ စက်ရုံ/လုပ်ငန်းခွင် အင်တာဗျူး အောင်မြင်သည်အထိ ကျောင်းသားများ ကျော်ဖြတ်ရမည့် အဆင့် ၅ ဆင့်။',
         en: '5-Stage roadmap from foundational pronunciation drills to factory interview readiness and employment language mastery.'
-      },
-      proposal: {
-        my: 'ကျောင်းသား ဦးရေအလိုက် သင်တန်းကြေး တွက်ချက်ခြင်း၊ လျှော့စျေးများ ကြည့်ရှုခြင်းနှင့် တရားဝင် အဆိုပြုလွှာ Printable PDF ရယူခြင်း။',
-        en: 'Interactive fee calculator for agency student batches, volume discount tiers, and official B2B proposal document generator.'
       },
       practice: {
         my: 'စက်ရုံသုံး ထိုင်းစကားပြော နမူနာ ဝေါဟာရများ၊ အသံထွက် နားထောင်ရန် Flashcards နှင့် Interactive Quiz စမ်းသပ်မှု။',
@@ -251,15 +232,6 @@ export default function App() {
     document.documentElement.lang = currentLang;
   }, [activeTab, currentLang]);
 
-  const handleOpenPrintModalWithData = (data: ProposalCalculation) => {
-    setCustomProposalData(data);
-    setIsPrintModalOpen(true);
-  };
-
-  const handleOpenGeneralPrintModal = () => {
-    setIsPrintModalOpen(true);
-  };
-
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#faf5ff] text-slate-900 font-sans antialiased selection:bg-amber-300 selection:text-purple-950">
       {/* Top Header Navigation */}
@@ -268,7 +240,6 @@ export default function App() {
         onSetLanguage={setCurrentLang}
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
-        onOpenPrintModal={handleOpenGeneralPrintModal}
         onPreloadTab={preloadTab}
       />
 
@@ -311,13 +282,6 @@ export default function App() {
                   <MilestonesTab currentLang={currentLang} />
                 )}
 
-                {activeTab === 'proposal' && (
-                  <ProposalTab
-                    currentLang={currentLang}
-                    onOpenPrintModalWithData={handleOpenPrintModalWithData}
-                  />
-                )}
-
                 {activeTab === 'practice' && (
                   <InteractivePracticeTab currentLang={currentLang} />
                 )}
@@ -333,25 +297,6 @@ export default function App() {
         onSelectTab={handleSelectTab}
       />
 
-      {/* Printable Proposal Modal with lazy loading & boundary */}
-      {isPrintModalOpen && (
-        <TabErrorBoundary currentLang={currentLang}>
-          <React.Suspense fallback={
-            <div role="status" aria-label="Loading document" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-              <div className="bg-white p-6 rounded-3xl shadow-2xl flex items-center gap-3 text-purple-950 font-extrabold border border-purple-200 animate-pulse">
-                <div className="w-6 h-6 border-3 border-purple-900 border-t-transparent rounded-full animate-spin" />
-                <span>{currentLang === 'my' ? 'အဆိုပြုလွှာ ခေါ်ယူနေပါသည်...' : 'Loading proposal document...'}</span>
-              </div>
-            </div>
-          }>
-            <PrintableProposalModal
-              currentLang={currentLang}
-              proposalData={customProposalData}
-              onClose={() => setIsPrintModalOpen(false)}
-            />
-          </React.Suspense>
-        </TabErrorBoundary>
-      )}
     </div>
   );
 }

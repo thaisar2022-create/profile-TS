@@ -98,11 +98,6 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onSelectTab }) => {
                   Track Record & Milestones
                 </button>
               </li>
-              <li>
-                <button onClick={() => onSelectTab('proposal')} className="hover:text-amber-300 transition-colors cursor-pointer">
-                  Fee Proposal Calculator
-                </button>
-              </li>
             </ul>
           </div>
 

@@ -7,8 +7,6 @@ import {
   BookOpen, 
   Handshake, 
   TrendingUp, 
-  Calculator, 
-  Printer, 
   Globe 
 } from 'lucide-react';
 
@@ -17,8 +15,7 @@ interface HeaderProps {
   onSetLanguage: (lang: Language) => void;
   activeTab: TabType;
   onSelectTab: (tab: TabType) => void;
-  onOpenPrintModal: () => void;
-  onPreloadTab?: (tab: TabType | 'modal') => void;
+  onPreloadTab?: (tab: TabType) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -26,7 +23,6 @@ export const Header: React.FC<HeaderProps> = ({
   onSetLanguage,
   activeTab,
   onSelectTab,
-  onOpenPrintModal,
   onPreloadTab
 }) => {
   const tabs = [
@@ -35,12 +31,6 @@ export const Header: React.FC<HeaderProps> = ({
       icon: Building2,
       labelMy: translations.tabs.overviewMy,
       labelEn: translations.tabs.overviewEn,
-    },
-    {
-      id: 'proposal' as TabType,
-      icon: Calculator,
-      labelMy: translations.tabs.proposalMy,
-      labelEn: translations.tabs.proposalEn,
     },
     {
       id: 'curriculum' as TabType,
