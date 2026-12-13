@@ -53,7 +53,6 @@ const OverviewTab = lazyWithRetry(() => import('./components/OverviewTab').then(
 const CurriculumTab = lazyWithRetry(() => import('./components/CurriculumTab').then(m => ({ default: m.CurriculumTab })));
 const BenefitsTab = lazyWithRetry(() => import('./components/BenefitsTab').then(m => ({ default: m.BenefitsTab })));
 const MilestonesTab = lazyWithRetry(() => import('./components/MilestonesTab').then(m => ({ default: m.MilestonesTab })));
-const InteractivePracticeTab = lazyWithRetry(() => import('./components/InteractivePracticeTab').then(m => ({ default: m.InteractivePracticeTab })));
 
 // Loader functions for preloading lazy chunks
 const tabLoaders: Record<TabType, () => Promise<unknown>> = {
@@ -61,7 +60,6 @@ const tabLoaders: Record<TabType, () => Promise<unknown>> = {
   curriculum: () => import('./components/CurriculumTab'),
   benefits: () => import('./components/BenefitsTab'),
   milestones: () => import('./components/MilestonesTab'),
-  practice: () => import('./components/InteractivePracticeTab'),
 };
 
 
@@ -73,7 +71,6 @@ const tabPaths: Record<TabType, string> = {
   curriculum: '/curriculum',
   benefits: '/benefits',
   milestones: '/milestones',
-  practice: '/practice',
 };
 
 const tabFromPath = (pathname: string): TabType => {
@@ -127,8 +124,7 @@ export default function App() {
         'overview',
         'curriculum',
         'benefits',
-        'milestones',
-        'practice'
+        'milestones'
       ];
 
       tabsToPreload.forEach((tab) => {
@@ -172,10 +168,6 @@ export default function App() {
         my: 'သင်တန်း တိုးတက်မှု အဆင့် ၅ ဆင့် | Thaisar Thai Language School',
         en: '5-Stage Learning Milestones | Thaisar Thai Language School'
       },
-      practice: {
-        my: 'လက်တွေ့ လေ့ကျင့်ရန် Flashcards & Quiz | Thaisar Thai Language School',
-        en: 'Interactive Practice & Quiz | Thaisar Thai Language School'
-      }
     };
 
     const tabDescriptions: Record<TabType, { my: string; en: string }> = {
@@ -195,10 +187,6 @@ export default function App() {
         my: 'အခြေခံ အသံထွက် မှစ၍ စက်ရုံ/လုပ်ငန်းခွင် အင်တာဗျူး အောင်မြင်သည်အထိ ကျောင်းသားများ ကျော်ဖြတ်ရမည့် အဆင့် ၅ ဆင့်။',
         en: '5-Stage roadmap from foundational pronunciation drills to factory interview readiness and employment language mastery.'
       },
-      practice: {
-        my: 'စက်ရုံသုံး ထိုင်းစကားပြော နမူနာ ဝေါဟာရများ၊ အသံထွက် နားထောင်ရန် Flashcards နှင့် Interactive Quiz စမ်းသပ်မှု။',
-        en: 'Interactive Thai language practice studio featuring audio flashcards, factory vocabulary drills, and comprehension quizzes.'
-      }
     };
 
     const title = tabTitles[activeTab][currentLang];
@@ -282,9 +270,6 @@ export default function App() {
                   <MilestonesTab currentLang={currentLang} />
                 )}
 
-                {activeTab === 'practice' && (
-                  <InteractivePracticeTab currentLang={currentLang} />
-                )}
               </div>
             </AnimatePresence>
           </React.Suspense>

@@ -5,8 +5,9 @@
 # The old Agency proposal/fee-calculator page was removed (Dec 2026);
 # send its URL to the curriculum page.
 /proposal /curriculum 301
+/practice /curriculum 301
 # SPA fallback: serve index.html for tab routes (/curriculum,
-# /benefits, /milestones, /practice). Static files that exist in dist
+# /benefits, /milestones). Static files that exist in dist
 # (sitemap.xml, robots.txt, assets) are served as files first.
 # Cloudflare Pages and Netlify both honour this file.
 /* /index.html 200

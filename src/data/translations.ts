@@ -18,8 +18,6 @@ export const translations = {
     benefitsEn: 'Agency Benefits',
     milestonesMy: 'အောင်မြင်မှု မှတ်တမ်းများ',
     milestonesEn: 'Track Record',
-    practiceMy: 'လက်တွေ့ လေ့ကျင့်ရေး Demo',
-    practiceEn: 'Interactive Practice',
   },
   hero: {
     badgeMy: 'B2B & အလုပ်အကိုင်ရှာဖွေရေး အေဂျင်စီများအတွက် အထူးအဆိုပြုလွှာ',

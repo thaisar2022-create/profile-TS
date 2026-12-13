@@ -1,6 +1,6 @@
 export type Language = 'my' | 'en';
 
-export type TabType = 'overview' | 'curriculum' | 'benefits' | 'milestones' | 'practice';
+export type TabType = 'overview' | 'curriculum' | 'benefits' | 'milestones';
 
 export interface CourseProgram {
   id: string;
