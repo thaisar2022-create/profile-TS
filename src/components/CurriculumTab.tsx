@@ -202,18 +202,7 @@ export const CurriculumTab: React.FC<CurriculumTabProps> = ({ currentLang, onSel
                     </div>
                   )}
 
-                  <div className="pt-2 space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCourseId(course.id);
-                        onSelectTab('proposal');
-                      }}
-                      className="w-full bg-gradient-to-r from-purple-900 to-purple-800 hover:from-purple-800 hover:to-purple-700 text-amber-300 font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer border border-amber-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                    >
-                      <span>{currentLang === 'my' ? 'သင်တန်းကြေး တွက်ချက်ကြည့်ရန်' : 'Calculate Class Fees & Quote'}</span>
-                      <ChevronRight className="w-4 h-4 text-amber-400" aria-hidden="true" />
-                    </button>
+                  <div className="pt-2">
                     <a
                       href="https://registration.thaisar.org/"
                       target="_blank"
