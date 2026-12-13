@@ -12,7 +12,8 @@ import {
   Trophy,
   HelpCircle,
   ArrowRight,
-  Filter
+  Filter,
+  Mic
 } from 'lucide-react';
 
 interface InteractivePracticeTabProps {
@@ -91,6 +92,32 @@ export const InteractivePracticeTab: React.FC<InteractivePracticeTabProps> = ({ 
       transition={{ duration: 0.3 }}
       className="space-y-8"
     >
+      {/* Speaking Practice Link */}
+      <div className="bg-gradient-to-r from-[#2e0750] via-[#3b0764] to-[#581c87] text-white rounded-3xl p-6 sm:p-8 border border-purple-800 shadow-xl">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div className="space-y-2 text-center sm:text-left">
+            <h3 className="font-extrabold text-amber-400 text-lg flex items-center justify-center sm:justify-start space-x-2">
+              <Mic className="w-5 h-5 text-amber-400" aria-hidden="true" />
+              <span>{currentLang === 'my' ? 'ထိုင်းစကားပြော လေ့ကျင့်ရန်' : 'Practice Thai Speaking'}</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-purple-200 leading-relaxed">
+              {currentLang === 'my'
+                ? 'ထိုင်းစကားပြောကို အသံထွက်နှင့်တကွ လက်တွေ့ လေ့ကျင့်နိုင်သော Speaking Practice site သို့ သွားရန်'
+                : 'Go to our Speaking Practice site to practise spoken Thai with pronunciation.'}
+            </p>
+          </div>
+          <a
+            href="https://speaking.thaisar.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-amber-400 hover:bg-amber-300 text-purple-950 font-black py-3 px-6 rounded-2xl text-sm flex items-center space-x-2 shadow-md transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+          >
+            <span>{currentLang === 'my' ? 'လေ့ကျင့်ရန် သွားမယ်' : 'Start Practising'}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
       {/* 1. Flashcards Studio */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-100">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-purple-100">
