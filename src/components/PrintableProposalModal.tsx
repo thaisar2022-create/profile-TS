@@ -194,8 +194,6 @@ export const PrintableProposalModal: React.FC<PrintableProposalModalProps> = ({
                 <span className="font-extrabold text-purple-900">
                   {data.courseId === 'tmm' && 'TMM Speaking Specialist (30 Hours / 2 Months)'}
                   {data.courseId === 'tls' && 'TLS 4-Skills Standard (50 Hours / 4 Months)'}
-                  {data.courseId === 'one_on_one' && 'One on One Special Class (၁ ချင်းစီ သီးသန့် အထူးတန်း)'}
-                  {data.courseId === 'agency_collab' && 'Special Collaboration Class with Agency (အေဂျင်စီ သီးသန့် ပူးပေါင်းအထူးတန်း)'}
                 </span>
               </div>
               <div className="flex justify-between py-1">

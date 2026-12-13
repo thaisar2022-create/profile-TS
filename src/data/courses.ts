@@ -25,7 +25,7 @@ export function getFeeTierForQty(tiers: CourseFeeTier[], qty: number): CourseFee
 }
 
 export function calculateCourseFees(
-  courseId: 'tmm' | 'tls' | 'one_on_one' | 'agency_collab',
+  courseId: 'tmm' | 'tls',
   qty: number,
   mode: 'zoom' | 'campus' = 'zoom'
 ): ProposalCalculation {
@@ -43,36 +43,6 @@ export function calculateCourseFees(
     normalPerStudent = tier.normalFeePerStudent;
     discountPerStudent = tier.discountFeePerStudent;
     collabPerStudent = tier.collaboratorFeePerStudent;
-  } else if (courseId === 'one_on_one') {
-    normalPerStudent = 800000;
-    if (qty >= 30) {
-      discountPerStudent = 400000;
-      collabPerStudent = 50000;
-    } else if (qty >= 20) {
-      discountPerStudent = 475000;
-      collabPerStudent = 40000;
-    } else if (qty >= 10) {
-      discountPerStudent = 500000;
-      collabPerStudent = 30000;
-    } else {
-      discountPerStudent = 550000;
-      collabPerStudent = 20000;
-    }
-  } else if (courseId === 'agency_collab') {
-    normalPerStudent = 750000;
-    if (qty >= 30) {
-      discountPerStudent = 350000;
-      collabPerStudent = 50000;
-    } else if (qty >= 20) {
-      discountPerStudent = 425000;
-      collabPerStudent = 40000;
-    } else if (qty >= 10) {
-      discountPerStudent = 500000;
-      collabPerStudent = 30000;
-    } else {
-      discountPerStudent = 550000;
-      collabPerStudent = 25000;
-    }
   }
 
   const standardFee = qty * normalPerStudent;
@@ -114,14 +84,20 @@ export const coursePrograms: CourseProgram[] = [
       'ကိန်းဂဏန်းများနှင့် ဘဏ်ကိစ္စ၊ စျေးဝယ်ခြင်း၊ အချိန်၊ ရက်စွဲ၊ အစားအသောက်၊ ကျန်းမာရေး၊ လမ်းညွှန်း၊ လမ်းမေးခြင်း',
       'လုပ်ငန်းခွင်သုံး အမိန့်/ညွှန်ကြားချက်များ နားလည်ခြင်း',
       'အသံထွက်မှန်ကန်ရေး၊ အသံနိမ့်မြင့်စနစ် လေ့ကျင့်ပေးခြင်း',
-      'Flashcards & Interactive Quizzes လက်ဆောင် ပါဝင်ခြင်း'
+      'Flashcards & Interactive Quizzes လက်ဆောင် ပါဝင်ခြင်း',
+      'Zoom Level 1+2: 300,000 → 250,000 ကျပ် (Level 1 / Level 2 သီးသန့် 150,000 ကျပ်)',
+      'ရန်ကုန် / မန္တလေး အပြင်တန်း Level 1+2: 400,000 → 350,000 ကျပ်',
+      'Video Class: 150,000 → 70,000 ကျပ် · One on One: အချိန်ညှိနှိုင်း၊ ဈေးနှုန်း ကိုယ်တိုင်ထည့်ရန်'
     ],
     featuresEn: [
       'Daily conversation and essential social greetings',
       'Numbers, Banking, Shopping, Time & Date, Food, Health, Directions & Inquiries',
       'Understanding workplace orders & factory safety directives',
       'Pronunciation accuracy & tonal mastery drills',
-      'Complimentary Digital Flashcards & Practice Quizzes'
+      'Complimentary Digital Flashcards & Practice Quizzes',
+      'Zoom Level 1+2: 300,000 → 250,000 MMK (Level 1 / Level 2 only: 150,000 MMK)',
+      'Yangon / Mandalay On-Campus Level 1+2: 400,000 → 350,000 MMK',
+      'Video Class: 150,000 → 70,000 MMK · One on One: flexible schedule, enter your price'
     ],
     whoShouldAttendMy: {
       header: 'ဘယ်လိုလူတွေ တက်သင့်လဲ (TMM စကားပြောသီးသန့် သင်တန်း)',
@@ -214,13 +190,19 @@ export const coursePrograms: CourseProgram[] = [
       'ထိုင်းဗျည်း (၄၄) လုံး၊ သရ နှင့် အသံနိမ့်မြင့် စနစ်များ',
       'စာကြောင်းတည်ဆောက်ပုံ၊ သဒ္ဒါစည်းမျဉ်းများ စနစ်တကျ သင်ကြားခြင်း',
       'အရေး၊ အဖတ်၊ အပြော၊ အကြား 4 Skills စလုံး မပါမဖြစ် သင်ကြားခြင်း',
-      'လုပ်ငန်းခွင်သုံးစာရွက်စာတမ်းများကို ဖတ်နိုင်၊ရေးနိုင်ရန် လေ့ကျင့်ခြင်း'
+      'လုပ်ငန်းခွင်သုံးစာရွက်စာတမ်းများကို ဖတ်နိုင်၊ရေးနိုင်ရန် လေ့ကျင့်ခြင်း',
+      'Zoom Level 1+2: 400,000 → 350,000 ကျပ် (Level 1 / Level 2 သီးသန့် 200,000 ကျပ်)',
+      'ရန်ကုန် / မန္တလေး အပြင်တန်း Level 1+2: 600,000 → 500,000 ကျပ်',
+      'Video Class: 200,000 → 100,000 ကျပ် · One on One: အချိန်ညှိနှိုင်း၊ ဈေးနှုန်း ကိုယ်တိုင်ထည့်ရန်'
     ],
     featuresEn: [
       'All 44 consonants, vowels, and tone rule systems',
       'Systematic sentence formation & grammar rules',
       'Complete 4-Skills integration (Read, Write, Speak, Listen)',
-      'Drills for reading and writing workplace documents & workplace forms'
+      'Drills for reading and writing workplace documents & workplace forms',
+      'Zoom Level 1+2: 400,000 → 350,000 MMK (Level 1 / Level 2 only: 200,000 MMK)',
+      'Yangon / Mandalay On-Campus Level 1+2: 600,000 → 500,000 MMK',
+      'Video Class: 200,000 → 100,000 MMK · One on One: flexible schedule, enter your price'
     ],
     whoShouldAttendMy: {
       header: 'ဘယ်လိုလူတွေ တက်သင့်လဲ (Beginner 4-Skills Level 1 အတန်းလေးမှာဆိုရင်)',
@@ -330,88 +312,10 @@ export const coursePrograms: CourseProgram[] = [
     ]
   },
   {
-    id: 'one_on_one',
-    code: 'VIP Private',
-    titleMy: '4. One on One Special Class (၁ ချင်းစီ သီးသန့် အထူးတန်း)',
-    titleEn: '4. One on One Special Class (Private VIP Coaching)',
-    hours: 30,
-    durationMy: 'ချိန်ညှိနိုင်သော စာသင်ချိန်',
-    durationEn: 'Custom Flexible Schedule',
-    descMy: 'အေဂျင်စီ၏ အရေးကြီးသော သင်တန်းသားများ၊ တာဝန်ရှိသူများ သို့မဟုတ် အမြန်တတ်မြောက်လိုသူများအတွက် ဆရာမနှင့် ၁ ချင်းစီ သီးသန့် စာတွေ့/နှုတ်တွေ့ အထူးလေ့ကျင့်ပေးသော စနစ်ဖြစ်ပါသည်။',
-    descEn: 'Exclusive 1-on-1 private coaching with senior Thai instructors tailored for VIP candidates or key agency leaders needing rapid language proficiency.',
-    badgeColor: 'bg-amber-500 text-purple-950 font-black',
-    featuresMy: [
-      'ဆရာမနှင့် တိုက်ရိုက် ၁ ချင်းစီ ချိန်ညှိနိုင်သော သီးသန့်အချိန်ဇယား',
-      'စကားပြော အသံထွက် နှင့် Interview သီးသန့် အဓိက လေ့ကျင့်မှု',
-      'သင်တန်းကြေး ၁ လ ဆီ ပေးသွင်းနိုင်ခြင်း',
-      '၁ ချင်းစီ သီးသန့် VIP Certificate ပေးအပ်ခြင်း'
-    ],
-    featuresEn: [
-      'Flexible custom 1-on-1 time schedule with instructor',
-      'Intensive pronunciation & Interview-focused drills',
-      'Flexible monthly tuition fee payment option',
-      'Exclusive VIP Certificate upon completion'
-    ],
-    sampleFlashcards: [
-      {
-        thai: 'สัมภาษณ์งานพร้อมครับ',
-        phonetic: 'Sam phat ngan prom krub',
-        myanmar: 'အလုပ် အင်တာဗျူးရန် အဆင်သင့်ဖြစ်ပါပြီ',
-        english: 'Ready for job interview',
-        audioText: 'สัมภาษณ์งานพร้อมครับ'
-      },
-      {
-        thai: 'ตั้งใจลุยครับ',
-        phonetic: 'Tang jai lui krub',
-        myanmar: 'အကောင်းဆုံး ကြိုးစားပါမည်',
-        english: 'Will do my best',
-        audioText: 'ตั้งใจลุยครับ'
-      }
-    ]
-  },
-  {
-    id: 'agency_collab',
-    code: 'Agency Collab',
-    titleMy: '5. Special Collaboration Class with Agency (အေဂျင်စီ သီးသန့် ပူးပေါင်းအထူးတန်း)',
-    titleEn: '5. Special Collaboration Class with Agency (Exclusive Agency Batch)',
-    hours: 50,
-    durationMy: 'အေဂျင်စီ စိတ်ကြိုက် ဇယား',
-    durationEn: 'Custom Agency Schedule',
-    descMy: 'အေဂျင်စီတစ်ခုတည်း၏ စေလွှတ်မည့် လုပ်သားအုပ်စုများအတွက်သာ သီးသန့် Batch ခွဲ၍ စက်ရုံ/လုပ်ငန်းခွင် အမျိုးအစားအလိုက် Custom သင်ရိုးညွှန်းတမ်းဖြင့် သင်ကြားပေးသော ပူးပေါင်းစနစ်ဖြစ်ပါသည်။',
-    descEn: 'Custom co-branded batch training isolated exclusively for your agency’s candidate pools, with tailored vocabulary for specific Thai industry sectors.',
-    badgeColor: 'bg-purple-900 text-amber-300 font-black border border-amber-400',
-    featuresMy: [
-      'ပြင်ပကျောင်းသားမပါဘဲ အေဂျင်စီ၏ သင်တန်းသားများ သီးသန့် အုပ်စုဖွဲ့ သင်ကြားခြင်း',
-      'စေလွှတ်မည့် စက်ရုံ/လုပ်ငန်းခွင်အလိုက် သီးသန့် စကားပြောသင်ရိုး ပေါင်းစပ်ပေးခြင်း',
-      'အေဂျင်စီ logo ပါဝင်သော တက်ရောက်မှုစနစ် နှင့် တရားဝင် သင်တန်းဆင်းလက်မှတ်'
-    ],
-    featuresEn: [
-      'Exclusive batch isolation with no outside students',
-      'Custom vocabulary tailored to destination factory type',
-      'Co-branded certificates & attendance tracking system'
-    ],
-    sampleFlashcards: [
-      {
-        thai: 'กฎความปลอดภัยโรงงาน',
-        phonetic: 'Kot khuam plot phai rong ngan',
-        myanmar: 'စက်ရုံ ဘေးကင်းလုံခြုံရေး စည်းကမ်းများ',
-        english: 'Factory safety regulations',
-        audioText: 'กฎความปลอดภัยโรงงาน'
-      },
-      {
-        thai: 'พร้อมเริ่มงานครับ',
-        phonetic: 'Prom ream ngan krub',
-        myanmar: 'အလုပ်စတင်ရန် အသင့်ဖြစ်ပါပြီ',
-        english: 'Ready to start work',
-        audioText: 'พร้อมเริ่มงานครับ'
-      }
-    ]
-  },
-  {
     id: 'thai_to_burmese',
     code: 'Thai to Burmese VIP',
-    titleMy: '6. ထိုင်းလူမျိုးများအတွက် မြန်မာစကားသင်တန်း (အခြေခံ - One on One)',
-    titleEn: '6. Burmese Language Class for Thai Nationals (Basic - One on One)',
+    titleMy: '4. ထိုင်းလူမျိုးများအတွက် မြန်မာစကားသင်တန်း (အခြေခံ - One on One)',
+    titleEn: '4. Burmese Language Class for Thai Nationals (Basic - One on One)',
     hours: 30,
     durationMy: '၃၀ နာရီ (ချိန်ညှိနိုင်သော စာသင်ချိန်)',
     durationEn: '30 Hours (Flexible Schedule)',

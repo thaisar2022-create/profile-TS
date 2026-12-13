@@ -199,8 +199,8 @@ export default function App() {
         en: 'Overview profile of Thaisar Thai Language School specializing in workforce language training for agencies and overseas candidates.'
       },
       curriculum: {
-        my: 'TMM Spoken Specialist, TLS 4-Skills, One-on-One VIP နှင့် Agency Collab သင်တန်းအမျိုးအစားများ၏ သင်ရိုးညွှန်းတမ်း အသေးစိတ်။',
-        en: 'Comprehensive curriculum breakdown for TMM Spoken Specialist, TLS 4-Skills Standard, One-on-One VIP, and Agency Collaboration classes.'
+        my: 'TMM Spoken Specialist, TLS 4-Skills, TLS Level 3 နှင့် ထိုင်းလူမျိုးများအတွက် မြန်မာစကားသင်တန်း သင်ရိုးညွှန်းတမ်း အသေးစိတ်။',
+        en: 'Comprehensive curriculum breakdown for TMM Spoken Specialist, TLS 4-Skills Standard, TLS Level 3 Advanced, and Burmese Language classes.'
       },
       benefits: {
         my: 'အေဂျင်စီများအတွက် သီးသန့် Dashboard၊ လစဉ် တိုးတက်မှု Report၊ တရားဝင် သင်တန်းဆင်းလက်မှတ်နှင့် 100% ရလဒ် အာမခံချက်။',

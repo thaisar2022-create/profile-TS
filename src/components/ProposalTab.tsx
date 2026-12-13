@@ -26,7 +26,7 @@ export const ProposalTab: React.FC<ProposalTabProps> = ({
   onOpenPrintModalWithData 
 }) => {
   const [qty, setQty] = useState<number>(10);
-  const [courseId, setCourseId] = useState<'tmm' | 'tls' | 'one_on_one' | 'agency_collab'>('tmm');
+  const [courseId, setCourseId] = useState<'tmm' | 'tls'>('tmm');
   const [mode, setMode] = useState<'zoom' | 'campus'>('zoom');
 
   // Rules compliance checklist state
@@ -136,13 +136,11 @@ export const ProposalTab: React.FC<ProposalTabProps> = ({
               </label>
               <select
                 value={courseId}
-                onChange={(e) => setCourseId(e.target.value as 'tmm' | 'tls' | 'one_on_one' | 'agency_collab')}
+                onChange={(e) => setCourseId(e.target.value as 'tmm' | 'tls')}
                 className="w-full bg-white border-2 border-purple-200 rounded-2xl p-3 text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none focus:border-purple-700 shadow-sm"
               >
                 <option value="tmm">{currentLang === 'my' ? '1. TMM Class - စကားပြောသီးသန့် (Zoom - ၃၀ နာရီ)' : '1. TMM Class - Speaking Specialist (Zoom - 30 hrs)'}</option>
                 <option value="tls">{currentLang === 'my' ? '2. TLS Class - 4 Skills + Grammar Standard (Zoom - ၅၀ နာရီ)' : '2. TLS Class - 4 Skills + Grammar (Zoom - 50 hrs)'}</option>
-                <option value="one_on_one">{currentLang === 'my' ? '3. One on One Special Class (၁ ချင်းစီ သီးသန့် အထူးတန်း)' : '3. One on One Special Class (VIP Coaching)'}</option>
-                <option value="agency_collab">{currentLang === 'my' ? '4. Special Collaboration Class with Agency (အေဂျင်စီ သီးသန့်)' : '4. Special Collaboration Class with Agency'}</option>
               </select>
             </div>
 
@@ -189,8 +187,6 @@ export const ProposalTab: React.FC<ProposalTabProps> = ({
                   <h4 className="text-lg sm:text-xl font-extrabold text-white mt-1">
                     {courseId === 'tmm' && 'TMM Speaking Specialist Package (30 hrs)'}
                     {courseId === 'tls' && 'TLS 4-Skills Standard Package (50 hrs)'}
-                    {courseId === 'one_on_one' && '1-on-1 VIP Coaching Special Package'}
-                    {courseId === 'agency_collab' && 'Special Agency Collaboration Exclusive Batch'}
                   </h4>
                 </div>
                 <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
@@ -209,8 +205,6 @@ export const ProposalTab: React.FC<ProposalTabProps> = ({
                   <span className="font-extrabold text-amber-300">
                     {courseId === 'tmm' && 'TMM Class (Zoom - ၃၀ နာရီ)'}
                     {courseId === 'tls' && 'TLS Class (Zoom - ၅၀ နာရီ)'}
-                    {courseId === 'one_on_one' && (currentLang === 'my' ? 'One on One Special Class (၁ ချင်းစီ သီးသန့်)' : 'One on One Special Class (Private)')}
-                    {courseId === 'agency_collab' && (currentLang === 'my' ? 'Special Collaboration Class with Agency (အေဂျင်စီ သီးသန့်)' : 'Special Collaboration Class with Agency')}
                   </span>
                 </li>
 
