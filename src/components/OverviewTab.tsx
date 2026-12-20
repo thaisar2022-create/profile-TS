@@ -38,6 +38,89 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ currentLang }) => {
       transition={{ duration: 0.3 }}
       className="space-y-8"
     >
+      {/* Visitor Guide Card */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-purple-200">
+        <h2 className="font-extrabold text-2xl sm:text-3xl text-purple-900">
+          {currentLang === 'my' ? 'မင်္ဂလာပါ 👋' : 'Welcome 👋'}
+        </h2>
+        <p className="mt-2 text-base sm:text-lg text-slate-700 leading-relaxed">
+          {currentLang === 'my'
+            ? 'Thaisar - ထိုင်းဘာသာစကားသင်တန်းကျောင်းမှ ကြိုဆိုပါတယ်။ ဒီ web app လေးကို အလွယ်ကူဆုံး ဘယ်လိုသုံးလို့ရလဲဆိုတာ ရှင်းပြပေးပါမယ်။'
+            : 'Welcome to Thaisar Thai Language School. Here is the easiest way to use this web app.'}
+        </p>
+
+        <div className="mt-6 space-y-4">
+          <div className="flex items-start gap-4 bg-purple-50 rounded-2xl p-4 sm:p-5 border border-purple-100">
+            <div className="w-10 h-10 rounded-full bg-purple-700 text-white flex items-center justify-center font-black text-lg flex-shrink-0">1</div>
+            <div>
+              <p className="font-extrabold text-base sm:text-lg text-slate-900">
+                {currentLang === 'my' ? 'ထိုင်းစာသင်တန်းကျောင်းမှာ ဘယ်လိုသင်တန်းတွေ ရှိလဲ သိချင်ရင်?' : 'Want to see what courses we offer?'}
+              </p>
+              <p className="mt-1 text-sm sm:text-base text-slate-700 leading-relaxed">
+                {currentLang === 'my' ? (
+                  <>“<a href="/curriculum" className="font-extrabold text-purple-800 underline underline-offset-2 hover:text-purple-600">သင်တန်းအမျိုးအစားများ</a>” ကို နှိပ်ပါ။ သင်တန်းအမျိုးအစားနဲ့ သင်တန်းကြေးကို တွေ့ရပါမယ်။</>
+                ) : (
+                  <>Tap “<a href="/curriculum" className="font-extrabold text-purple-800 underline underline-offset-2 hover:text-purple-600">Courses</a>” to see our course types and fees.</>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 bg-amber-50 rounded-2xl p-4 sm:p-5 border border-amber-100">
+            <div className="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-black text-lg flex-shrink-0">2</div>
+            <div>
+              <p className="font-extrabold text-base sm:text-lg text-slate-900">
+                {currentLang === 'my' ? 'ကိုယ့်မှာ ထိုင်းစာသင်ပေးရမယ့်သူတွေ ရှိလို့ Thaisar မှာ သင်ပေးမယ်ဆိုရင် ဘယ်လိုခံစားခွင့်တွေ ရနိုင်လဲ?' : 'Have people who need Thai training? What benefits do you get with Thaisar?'}
+              </p>
+              <p className="mt-1 text-sm sm:text-base text-slate-700 leading-relaxed">
+                {currentLang === 'my' ? (
+                  <>“<a href="/benefits" className="font-extrabold text-purple-800 underline underline-offset-2 hover:text-purple-600">Agency အကျိုးကျေးဇူးများ</a>” ကို နှိပ်ပါ။ အထူးဈေးနှုန်းကို တွေ့ရပါမယ်။</>
+                ) : (
+                  <>Tap “<a href="/benefits" className="font-extrabold text-purple-800 underline underline-offset-2 hover:text-purple-600">Agency Benefits</a>” to see our special partner rates.</>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 bg-emerald-50 rounded-2xl p-4 sm:p-5 border border-emerald-100">
+            <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-lg flex-shrink-0">3</div>
+            <div>
+              <p className="font-extrabold text-base sm:text-lg text-slate-900">
+                {currentLang === 'my' ? 'သင်တန်းအပ်ချင်ရင် ဘယ်လိုလုပ်ရမလဲ?' : 'How do you enrol in a course?'}
+              </p>
+              <p className="mt-1 text-sm sm:text-base text-slate-700 leading-relaxed">
+                {currentLang === 'my'
+                  ? 'ကြိုက်တဲ့ သင်တန်းအောက်က “သင်တန်းချိန်အသေးစိတ်” ခလုတ်ကို နှိပ်ပါ။ အတန်းချိန်တွေ ပေါ်လာပြီး အဲဒီကနေပဲ သင်တန်းအပ်လို့ ရပါတယ်။'
+                  : 'Tap the “Class Schedule Details” button under the course you like. You will see the class times and can enrol from there.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 bg-sky-50 rounded-2xl p-4 sm:p-5 border border-sky-100">
+            <div className="w-10 h-10 rounded-full bg-sky-600 text-white flex items-center justify-center font-black text-lg flex-shrink-0">4</div>
+            <div>
+              <p className="font-extrabold text-base sm:text-lg text-slate-900">
+                {currentLang === 'my' ? 'ဘာသာစကား ပြောင်းကြည့်ချင်ရင် ဘယ်လိုလုပ်ရမလဲ?' : 'How do you change the language?'}
+              </p>
+              <p className="mt-1 text-sm sm:text-base text-slate-700 leading-relaxed">
+                {currentLang === 'my'
+                  ? 'အင်္ဂလိပ်လို ကြည့်ချင်ရင် အပေါ်က EN ခလုတ်ကို နှိပ်ပါ။'
+                  : 'Tap the MY button at the top to view this site in Myanmar.'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 bg-purple-700 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white font-bold text-base">
+            {currentLang === 'my' ? 'မရှင်းတာရှိရင် ဖုန်းဆက်ပါ' : 'If anything is unclear, call us'}
+          </p>
+          <a href="tel:09972086088" className="bg-white text-purple-900 font-extrabold text-base px-5 py-2.5 rounded-xl hover:bg-amber-100 transition-colors">
+            📞 09-972086088
+          </a>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* General Info Card */}
         <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-purple-100 flex flex-col justify-between">
